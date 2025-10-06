@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 EPISODIO 1B: Equazioni Lineari Fratte</title>
+    
+    <!-- MathJax -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2d1b4e 100%);
+            color: #e0e6ed;
+            line-height: 1.8;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 3px solid #3b82f6;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #f59e0b;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            color: #f59e0b;
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+            margin-bottom: 15px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(245, 158, 11, 0.6); }
+            to { text-shadow: 0 0 30px rgba(245, 158, 11, 0.9); }
+        }
+        
+        .episode-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4);
+        }
+        
+        .mission-status {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 3px solid #ef4444;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mission-status::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: scan 3s infinite;
+        }
+        
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .mission-status h2 {
+            color: #fbbf24;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .alert-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-left: 5px solid #fbbf24;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .story-section {
+            background: rgba(30, 41, 59, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #475569;
+        }
+        
+        .story-section h3 {
+            color: #60a5fa;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .character-dialogue {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        
+        .character-name {
+            font-weight: bold;
+            color: #60a5fa;
+            font-style: normal;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .theory-toggle-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.3em;
+            border-radius: 15px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .theory-toggle-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6);
+        }
+        
+        .theory-toggle-btn:active {
+            transform: translateY(0);
+        }
+        
+        .theory-content {
+            display: none;
+            background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 3px solid #10b981;
+        }
+        
+        .theory-content.visible {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .theory-content h3 {
+            color: #6ee7b7;
+            font-size: 2em;
+            margin-bottom: 25px;
+        }
+        
+        .theory-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #34d399;
+        }
+        
+        .procedure-steps {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .procedure-steps h4 {
+            color: #a7f3d0;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .step {
+            padding: 15px;
+            margin: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            border-left: 4px solid #34d399;
+        }
+        
+        .step::before {
+            content: "✓ ";
+            color: #34d399;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        
+        .example-box {
+            background: rgba(99, 102, 241, 0.15);
+            border: 2px solid #6366f1;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .example-title {
+            color: #c7d2fe;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .math-expression {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+            border: 2px solid #3b82f6;
+            overflow-x: auto;
+        }
+        
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid #ef4444;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h4 {
+            color: #fca5a5;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .exercises-section {
+            margin-top: 40px;
+        }
+        
+        .exercise-card {
+            background: rgba(51, 65, 85, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #8b5cf6;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .exercise-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 25px rgba(139, 92, 246, 0.4);
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .exercise-number {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+        
+        .difficulty-badge {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            font-weight: bold;
+        }
+        
+        .easy { background: #10b981; color: white; }
+        .medium { background: #f59e0b; color: white; }
+        .hard { background: #ef4444; color: white; }
+        
+        .exercise-context {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .hint-box {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        
+        .hint-box strong {
+            color: #fcd34d;
+        }
+        
+        .solution-space {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px dashed #475569;
+            min-height: 150px;
+        }
+        
+        .solution-space h4 {
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+        
+        .image-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .space-image {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 3px solid #3b82f6;
+        }
+        
+        .mission-objectives {
+            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 3px solid #a78bfa;
+        }
+        
+        .mission-objectives h3 {
+            color: #fbbf24;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .objective-item {
+            padding: 15px;
+            margin: 12px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border-left: 4px solid #a78bfa;
+        }
+        
+        .objective-item::before {
+            content: "→ ";
+            color: #a78bfa;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        @media print {
+            body { background: white; color: black; }
+            .theory-toggle-btn { display: none; }
+            .theory-content { display: block !important; }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .exercise-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🔧 EPISODIO 1B: I CALCOLI DEL TEMPO</h1>
+            <div class="episode-badge">EQUAZIONI LINEARI FRATTE</div>
+            <p style="margin-top: 15px; font-size: 1.2em; color: #94a3b8;">
+                Data Stellare: 2157.10.08 | Durata Missione: 3-4 ore terrestri
+            </p>
+        </div>
+
+        <!-- ALERT STATUS -->
+        <div class="mission-status">
+            <h2>🚨 SITUAZIONE DI EMERGENZA 🚨</h2>
+            <div class="alert-box">
+                <p style="font-size: 1.2em; line-height: 2;">
+                    <strong>AGGIORNAMENTO DA ENGINEER BETA:</strong><br>
+                    "Commander, abbiamo un problema! Il sistema di purificazione dell'acqua che avevamo riparato è stato sabotato! 
+                    Qualcuno o qualcosa ha modificato i parametri temporali delle pompe. Non stiamo più purificando l'acqua al ritmo giusto!"
+                </p>
+            </div>
+        </div>
+
+        <!-- STORIA INTRODUTTIVA -->
+        <div class="story-section">
+            <h3>📖 CAPITOLO 1: IL MISTERO DELLE POMPE TEMPORALI</h3>
+            
+            <p style="font-size: 1.15em; margin-bottom: 20px;">
+                Dopo aver risolto il problema delle frazioni algebriche, l'equipaggio della Math-ISS pensava di poter 
+                finalmente proseguire in pace verso Algebrion. Ma quella notte, mentre tutti dormivano, qualcosa di strano accadde...
+            </p>
+
+            <div class="character-dialogue">
+                <span class="character-name">🎖️ COMMANDER SIGMA:</span>
+                "Equipaggio al rapporto! AI-Calc ha rilevato un'anomalia temporale nel sistema di purificazione. 
+                Le pompe stanno funzionando a velocità sbagliate!"
+            </div>
+
+            <div class="character-dialogue">
+                <span class="character-name">🔬 DR. DELTA:</span>
+                "Ho analizzato i dati. Non è un guasto casuale, è sabotaggio! Qualcuno ha inserito delle <strong>equazioni fratte</strong> 
+                nei circuiti di controllo temporale delle pompe. Se non risolviamo queste equazioni, le pompe continueranno a funzionare male 
+                e l'acqua diventerà di nuovo tossica!"
+            </div>
+
+            <div class="character-dialogue">
+                <span class="character-name">⚙️ ENGINEER BETA:</span>
+                "Il problema è complesso. Le pompe A e B devono lavorare in sincronia perfetta. La pompa A purifica 
+                <span style="color: #60a5fa;">\(\frac{5}{x-1}\)</span> litri al minuto, mentre la pompa B ne purifica 
+                <span style="color: #60a5fa;">\(\frac{6}{x+2}\)</span> litri al minuto. Ma per funzionare correttamente, 
+                la loro differenza deve essere esattamente <span style="color: #fbbf24;">1 litro al minuto</span>!"
+            </div>
+
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=800" 
+                     alt="Sistema di purificazione spaziale" 
+                     class="space-image">
+                <p style="margin-top: 15px; color: #94a3b8; font-style: italic;">
+                    Sistema di purificazione dell'acqua - Stazione Math-ISS
+                </p>
+            </div>
+
+            <div class="character-dialogue">
+                <span class="character-name">🤖 AI-CALC:</span>
+                "Analisi completata. Per risolvere il problema, dovete imparare a risolvere le <strong>EQUAZIONI LINEARI FRATTE</strong>. 
+                Solo così potrete trovare il valore corretto di \(x\) che sincronizzerà le pompe!"
+            </div>
+        </div>
+
+        <!-- OBIETTIVI MISSIONE -->
+        <div class="mission-objectives">
+            <h3>🎯 OBIETTIVI DELLA MISSIONE</h3>
+            <div class="objective-item">Comprendere cosa sono le equazioni fratte e le loro condizioni di esistenza</div>
+            <div class="objective-item">Imparare il procedimento per risolvere equazioni lineari fratte</div>
+            <div class="objective-item">Distinguere tra equazioni determinate, indeterminate e impossibili</div>
+            <div class="objective-item">Risolvere 10 equazioni fratte per riparare il sistema di purificazione</div>
+            <div class="objective-item">Salvare la missione verso Algebrion!</div>
+        </div>
+
+        <!-- PULSANTE TEORIA -->
+        <button class="theory-toggle-btn" onclick="toggleTheory()">
+            📚 CLICCA QUI PER VISUALIZZARE/NASCONDERE LA TEORIA
+        </button>
+
+        <!-- CONTENUTO TEORIA (COLLASSABILE) -->
+        <div id="theoryContent" class="theory-content">
+            <h3>🔬 MANUALE TECNICO: EQUAZIONI LINEARI FRATTE</h3>
+            
+            <div class="theory-box">
+                <h4 style="color: #6ee7b7; font-size: 1.5em; margin-bottom: 15px;">
+                    📘 DEFINIZIONE
+                </h4>
+                <p style="font-size: 1.15em; line-height: 2;">
+                    Un'equazione è <strong>numerica fratta</strong> se l'incognita compare in almeno un denominatore dei suoi termini. 
+                    Dobbiamo quindi tener conto delle <strong>condizioni di esistenza</strong> delle frazioni algebriche presenti.
+                </p>
+                <div class="math-expression">
+                    \[\frac{5}{x-1} = \frac{6}{x+2} \quad \text{è un'equazione numerica fratta}\]
+                    \[\text{C.E.: } x \neq 1 \land x \neq -2\]
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>⚠️ ATTENZIONE CRITICA!</h4>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    Le equazioni fratte possono essere <strong>determinate, indeterminate o impossibili</strong>. 
+                    È fondamentale verificare che le soluzioni trovate <strong>non violino</strong> le condizioni di esistenza!
+                </p>
+            </div>
+
+            <div class="procedure-steps">
+                <h4>🔧 PROCEDURA DI RISOLUZIONE</h4>
+                <p style="margin-bottom: 20px; font-size: 1.1em;">
+                    Per risolvere un'equazione numerica fratta, seguire questi passi:
+                </p>
+                
+                <div class="step">
+                    <strong>PASSO 1:</strong> Scomporre (se possibile) i denominatori delle frazioni algebriche 
+                    e determinare le <strong>Condizioni di Esistenza (C.E.)</strong>
+                </div>
+                
+                <div class="step">
+                    <strong>PASSO 2:</strong> Ridurre tutte le frazioni allo stesso denominatore 
+                    (calcolare il <strong>m.c.m.</strong> dei denominatori)
+                </div>
+                
+                <div class="step">
+                    <strong>PASSO 3:</strong> Moltiplicare entrambi i membri per il m.c.m. 
+                    (che è diverso da zero per le C.E.), in modo da ricondurci a un'equazione intera
+                </div>
+                
+                <div class="step">
+                    <strong>PASSO 4:</strong> Risolvere l'equazione intera ottenuta
+                </div>
+                
+                <div class="step">
+                    <strong>PASSO 5:</strong> Controllare che le soluzioni siano accettabili, 
+                    cioè che <strong>soddisfino le C.E.</strong>
+                </div>
+            </div>
+
+            <!-- ESEMPIO GUIDATO 1 -->
+            <div class="example-box">
+                <span class="example-title">📌 ESEMPIO GUIDATO 1: Equazione Determinata</span>
+                
+                <p style="margin: 15px 0; font-size: 1.1em;">
+                    <strong>Problema:</strong> Risolviamo l'equazione delle pompe della stazione:
+                </p>
+                
+                <div class="math-expression">
+                    \[\frac{9}{x^2+3x} - \frac{1}{x} = \frac{2}{x+3}\]
+                </div>
+
+                <div style="margin: 25px 0; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+                    <p style="color: #fbbf24; margin-bottom: 15px;"><strong>➜ Scomponiamo i denominatori e determiniamo le C.E.:</strong></p>
+                    <div class="math-expression">
+                        \[\frac{9}{x(x+3)} - \frac{1}{x} = \frac{2}{x+3}\]
+                        \[\text{C.E.: } x \neq 0, \, x \neq -3\]
+                    </div>
+                </div>
+
+                <div style="margin: 25px 0; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+                    <p style="color: #fbbf24; margin-bottom: 15px;"><strong>➜ Riduciamo allo stesso denominatore (m.c.m. = \(x(x+3)\)):</strong></p>
+                    <div class="math-expression">
+                        \[\frac{9 - (x+3)}{x(x+3)} = \frac{2x}{x(x+3)}\]
+                    </div>
+                </div>
+
+                <div style="margin: 25px 0; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+                    <p style="color: #fbbf24; margin-bottom: 15px;"><strong>➜ Moltiplichiamo per \(x(x+3)\) (≠ 0 per le C.E.):</strong></p>
+                    <div class="math-expression">
+                        \[9 - (x+3) = 2x\]
+                    </div>
+                </div>
+
+                <div style="margin: 25px 0; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+                    <p style="color: #fbbf24; margin-bottom: 15px;"><strong>➜ Risolviamo l'equazione intera:</strong></p>
+                    <div class="math-expression">
+                        \[9 - x - 3 = 2x \quad \Rightarrow \quad 6 = 3x \quad \Rightarrow \quad x = 2\]
+                    </div>
+                </div>
+
+                <div style="margin: 25px 0; padding: 20px; background: rgba(16, 185, 129, 0.2); border-radius: 10px; border: 2px solid #10b981;">
+                    <p style="color: #6ee7b7; font-size: 1.2em;"><strong>✓ CONTROLLO:</strong></p>
+                    <p style="margin-top: 10px; font-size: 1.1em;">
+                        \(x = 2\) soddisfa le C.E. (infatti \(2 \neq 0\) e \(2 \neq -3\)), quindi è <strong>accettabile</strong>.
+                    </p>
+                    <p style="margin-top: 10px; font-size: 1.15em; color: #6ee7b7;">
+                        L'equazione è <strong>DETERMINATA</strong> con soluzione \(x = 2\).
+                    </p>
+                </div>
+            </div>
+
+            <!-- ESEMPIO GUIDATO 2 -->
+            <div class="example-box">
+                <span class="example-title">📌 ESEMPIO GUIDATO 2: Equazione Impossibile</span>
+                
+                <p style="margin: 15px 0; font-size: 1.1em;">
+                    <strong>Problema:</strong> Analizziamo un caso di sabotaggio estremo:
+                </p>
+                
+                <div class="math-expression">
+                    \[\frac{4}{x} + \frac{x^2}{1+x} = \frac{4+4x+x^2}{x(1+x)} \quad \Rightarrow \quad 4x = -4 \quad \Rightarrow \quad x = -1\]
+                </div>
+
+                <div style="margin: 25px 0; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+                    <p style="color: #fbbf24; margin-bottom: 15px;"><strong>C.E.:</strong> \(x \neq 0, \, x \neq -1\)</p>
+                </div>
+
+                <div style="margin: 25px 0; padding: 20px; background: rgba(239, 68, 68, 0.2); border-radius: 10px; border: 2px solid #ef4444;">
+                    <p style="color: #fca5a5; font-size: 1.2em;"><strong>✗ CONTROLLO:</strong></p>
+                    <p style="margin-top: 10px; font-size: 1.1em;">
+                        \(x = -1\) <strong>NON</strong> soddisfa le C.E. (dove abbiamo posto \(x \neq -1\)), quindi <strong>non è accettabile</strong>.
+                    </p>
+                    <p style="margin-top: 10px; font-size: 1.15em; color: #fca5a5;">
+                        L'equazione è <strong>IMPOSSIBILE</strong> perché non ci sono soluzioni accettabili.
+                    </p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>💡 REGOLA D'ORO</h4>
+                <p style="font-size: 1.15em; line-height: 1.8;">
+                    Un'equazione numerica fratta può essere <strong>impossibile per due motivi</strong>:<br><br>
+                    1️⃣ Perché l'equazione intera ottenuta è <strong>impossibile</strong><br>
+                    2️⃣ Perché le soluzioni dell'equazione intera ottenuta <strong>non sono accettabili</strong> 
+                    (non soddisfano le C.E.)
+                </p>
+            </div>
+        </div>
+
+        <!-- SEZIONE ESERCIZI -->
+        <div class="exercises-section">
+            <div class="story-section">
+                <h3>⚙️ CAPITOLO 2: LE RIPARAZIONI INIZIANO</h3>
+                <p style="font-size: 1.15em; margin-bottom: 20px;">
+                    Commander Sigma raduna l'equipaggio nella sala di controllo. Davanti a voi ci sono 10 pannelli di controllo, 
+                    ciascuno con un'equazione fratta che deve essere risolta per ripristinare il corretto funzionamento del sistema.
+                </p>
+                <div class="character-dialogue">
+                    <span class="character-name">🎖️ COMMANDER SIGMA:</span>
+                    "Astronauti, ogni pannello rappresenta una parte critica del sistema. Potete lavorare in squadra o individualmente. 
+                    Ricordate: un solo errore e il sistema potrebbe collassare definitivamente!"
+                </div>
+            </div>
+
+            <!-- ESERCIZIO 1 -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <span class="exercise-number">PANNELLO 1</span>
+                    <span class="difficulty-badge easy">⭐ Semplice</span>
+                </div>
+                <div class="exercise-context">
+                    <strong>📡 Antenna di Comunicazione Principale</strong><br>
+                    L'antenna è fuori sincronia. Il tempo di trasmissione \(t\) deve soddisfare questa equazione:
+                </div>
+                <div class="math-expression">
+                    \[\frac{5}{x+2} = 0\]
+                </div>
+                <div class="hint-box">
+                    <strong>💡 Suggerimento:</strong> Quando una frazione è uguale a zero?
+                </div>
+                <div class="solution-space">
+                    <h4>Spazio per la soluzione:</h4>
+                    <p style="color: #94a3b8; margin-top: 10px;">
+                        C.E.: _________________<br><br>
+                        Risoluzione: _________________<br><br>
+                        Soluzione finale: _________________
+                    </p>
+                </div>
+            </div>
+
+            <!-- ESERCIZIO 2 -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <span class="exercise-number">PANNELLO 2</span>
+                    <span class="difficulty-badge easy">⭐ Semplice</span>
+                </div>
+                <div class="exercise-context">
+                    <strong>🌡️ Sensore di Temperatura Serra Idroponica</strong><br>
+                    Il sensore misura temperature anomale. Trova il valore di calibrazione:
+                </div>
+                <div class="math-expression">
+                    \[2 + \frac{3}{x} = 5\]
+                </div>
+                <div class="hint-box">
+                    <strong>💡 Suggerimento:</strong> Isola prima la frazione!
+                </div>
+                <div class="solution-space">
+                    <h4>Spazio per la soluzione:</h4>
+                </div>
+            </div>
+
+            <!-- ESERCIZIO 3 -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <span class="exercise-number">PANNELLO 3</span>
+                    <span class="difficulty-badge easy">⭐ Semplice</span>
+                </div>
+                <div class="exercise-context">
+                    <strong>💧 Valvola di Controllo Flusso</strong><br>
+                    La valvola regola il flusso d'acqua. Calcola il parametro corretto:
+                </div>
+                <div class="math-expression">
+                    \[\frac{1}{2x} + \frac{1}{4} = 0\]
+                </div>
+                <div class="hint-box">
+                    <strong>💡 Suggerimento:</strong> Porta tutto allo stesso denominatore!
+                </div>
+                <div class="solution-space">
+                    <h4>Spazio per la soluzione:</h4>
+                </div>
+            </div>
+
+            <!-- ESERCIZIO 4 -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <span class="exercise-number">PANNELLO 4</span>
+                    <span class="difficulty-badge medium">⭐⭐ Medio</span>
+                </div>
+                <div class="exercise-context">
+                    <strong>⚡ Generatore di Backup</strong><br>
+                    Il generatore deve sincronizzarsi con la rete principale. Risolvi per trovare la frequenza corretta:
+                </div>
+                <div class="math-expression">
+                    \[\frac{10-y}{3y^2} = 0\]
+                </div>
+                <div class="hint-box">
+                    <strong>💡 Suggerimento:</strong> Fai attenzione alle C.E. del denominatore!
+                </div>
+                <div class="solution-space">
+                    <h4>Spazio per la soluzione:</h4>
+                </div>
+            </div>
+
+            <!-- ESERCIZIO 5 -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <span class="exercise-number">PANNELLO 5</span>
+                    <span class="difficulty-badge medium">⭐⭐ Medio</span>
+                </div>
+                <div class="exercise-context">
+                    <strong>🔋 Sistema di Accumulo Energia</strong><br>
+                    Le batterie devono caricarsi al ritmo giusto. Trova il tempo di carica ottimale:
+                </div>
+                <div class="math-expression">
+                    \[\frac{x-5}{x+10} = 0\]
+                </div>
+                <div class="solution-space">
+                    <h4>Spazio per la soluzione:</h4>
+                </div>
+            </div>
+
+            <!-- ESERCIZIO 6 -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <span class="exercise-number">PANNELLO 6</span>
+                    <span class="difficulty-badge medium">⭐⭐ Medio</span>
+                </div>
+                <div class="exercise-context">
+                    <strong>🎚️ Regolatore di Pressione</strong><br>
+                    La pressione nei condotti deve essere bilanciata. Trova il valore di equilibrio:
+                </div>
+                <div class="math-expression">
+                    \[\frac{2}{3} - \frac{1}{2x} = \frac{5}{9x}\]
+                </div>
+                <div class="hint-box">
+                    <strong>💡 Suggerimento:</strong> Il m.c.m. dei denominatori è \(18x\).
+                </div>
+                <div class="solution-space">
+                    <h4>Spazio per la soluzione:</h4>
+                </div>
+            </div>
+
+            <!-- ESERCIZIO 7 -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <span class="exercise-number">PANNELLO 7</span>
+                    <span class="difficulty-badge hard">⭐⭐⭐ Difficile</span>
+                </div>
+                <div class="exercise-context">
+                    <strong>🌊 Pompa Principale Purificazione</strong><br>
+                    Questa è la pompa A! Deve lavorare in sincronia perfetta con la pompa B. 
+                    Il sabotatore ha inserito questa equazione critica:
+                </div>
+                <div class="math-expression">
+                    \[\frac{x+2}{2x} + \frac{4-x}{x^2-2x} = \frac{x}{2x-4}\]
+                </div>
+                <div class="hint-box">
+                    <strong>💡 Suggerimento:</strong> Scomponi tutti i denominatori! 
+                    Nota che \(x^2-2x = x(x-2)\) e \(2x-4 = 2(x-2)\).
+                </div>
+                <div class="solution-space">
+                    <h4>Spazio per la soluzione:</h4>
+                </div>
+            </div>
+
+            <!-- ESERCIZIO 8 -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <span class="exercise-number">PANNELLO 8</span>
+                    <span class="difficulty-badge hard">⭐⭐⭐ Difficile</span>
+                </div>
+                <div class="exercise-context">
+                    <strong>💨 Sistema di Ventilazione</strong><br>
+                    L'aria nella stazione deve circolare correttamente. Trova il parametro di ventilazione:
+                </div>
+                <div class="math-expression">
+                    \[\frac{12}{x-8} - \frac{6x}{8-x} = 0\]
+                </div>
+                <div class="hint-box">
+                    <strong>💡 Suggerimento:</strong> Nota che \(8-x = -(x-8)\)!
+                </div>
+                <div class="solution-space">
+                    <h4>Spazio per la soluzione:</h4>
+                </div>
+            </div>
+
+            <!-- ESERCIZIO 9 -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <span class="exercise-number">PANNELLO 9</span>
+                    <span class="difficulty-badge hard">⭐⭐⭐ Difficile</span>
+                </div>
+                <div class="exercise-context">
+                    <strong>🔬 Analizzatore Chimico</strong><br>
+                    L'analizzatore deve dosare i reagenti chimici per purificare l'acqua. 
+                    Attenzione: questo pannello potrebbe essere un inganno del sabotatore!
+                </div>
+                <div class="math-expression">
+                    \[\frac{-9}{x} + \frac{25}{2x} - \frac{1}{3x} = \frac{2x+4}{2x}\]
+                </div>
+                <div class="hint-box">
+                    <strong>💡 Suggerimento:</strong> Controlla attentamente se la soluzione soddisfa le C.E.!
+                </div>
+                <div class="solution-space">
+                    <h4>Spazio per la soluzione:</h4>
+                </div>
+            </div>
+
+            <!-- ESERCIZIO 10 -->
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <span class="exercise-number">PANNELLO 10</span>
+                    <span class="difficulty-badge hard">⭐⭐⭐ Molto Difficile</span>
+                </div>
+                <div class="exercise-context">
+                    <strong>🚀 SISTEMA CENTRALE - MISSIONE CRITICA</strong><br>
+                    Questo è il pannello principale! Se risolvi correttamente questa equazione, 
+                    l'intero sistema di purificazione tornerà a funzionare. È il calcolo più importante della missione!
+                </div>
+                <div class="math-expression">
+                    \[\frac{9x-2}{3x-3} + \frac{x+2}{1-x} = 0\]
+                </div>
+                <div class="hint-box">
+                    <strong>💡 Suggerimento:</strong> Scomponi i denominatori e nota che \(1-x = -(x-1)\). 
+                    Poi scomponi anche \(3x-3 = 3(x-1)\). Questa è la chiave!
+                </div>
+                <div class="solution-space">
+                    <h4>Spazio per la soluzione:</h4>
+                    <p style="color: #94a3b8; margin-top: 10px; line-height: 2;">
+                        C.E.: _________________<br><br>
+                        Scomposizione: _________________<br><br>
+                        m.c.m.: _________________<br><br>
+                        Equazione intera: _________________<br><br>
+                        Soluzione: _________________<br><br>
+                        Verifica C.E.: _________________
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- EPILOGO -->
+        <div class="story-section">
+            <h3>🎬 EPILOGO: LA MISSIONE CONTINUA</h3>
+            
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800" 
+                     alt="Terra dallo spazio" 
+                     class="space-image">
+                <p style="margin-top: 15px; color: #94a3b8; font-style: italic;">
+                    La Math-ISS prosegue il suo viaggio verso Algebrion
+                </p>
+            </div>
+
+            <p style="font-size: 1.15em; margin: 20px 0; line-height: 2;">
+                Dopo ore di intenso lavoro, l'equipaggio completa l'ultima riparazione. I pannelli si illuminano uno dopo l'altro 
+                di verde. Il ronzio delle pompe ritorna regolare, sincronizzato perfettamente.
+            </p>
+
+            <div class="character-dialogue">
+                <span class="character-name">⚙️ ENGINEER BETA:</span>
+                "Tutti i sistemi sono verdi! Le pompe stanno funzionando perfettamente. L'acqua viene purificata al ritmo corretto. 
+                Ottimo lavoro, squadra!"
+            </div>
+
+            <div class="character-dialogue">
+                <span class="character-name">🔬 DR. DELTA:</span>
+                "Analisi completata. La qualità dell'acqua è tornata nei parametri ottimali. Abbiamo riserve sufficienti per 
+                raggiungere Algebrion e oltre!"
+            </div>
+
+            <div class="character-dialogue">
+                <span class="character-name">🎖️ COMMANDER SIGMA:</span>
+                "Astronauti, avete salvato di nuovo la missione. Ma chi o cosa ha sabotato il nostro sistema? 
+                E perché proprio le <strong>equazioni fratte</strong>? AI-Calc sta ancora analizzando i log di sistema 
+                alla ricerca di risposte..."
+            </div>
+
+            <div class="character-dialogue">
+                <span class="character-name">🤖 AI-CALC:</span>
+                "ATTENZIONE: Ho rilevato una trasmissione anomala proveniente da Algebrion. Sembra... un messaggio. 
+                Ma è criptato con... <strong>sistemi lineari</strong>? Interessante..."
+            </div>
+
+            <p style="font-size: 1.2em; margin: 30px 0; text-align: center; color: #fbbf24;">
+                <strong>MISSIONE COMPLETATA</strong><br>
+                <span style="font-size: 0.9em; color: #94a3b8;">Il viaggio continua nel prossimo episodio...</span>
+            </p>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="text-align: center; margin-top: 50px; padding-top: 30px; border-top: 2px solid #475569; color: #64748b;">
+            <p><em>Documento classificato - Stazione Math-ISS</em></p>
+            <p><em>Dipartimento Addestramento Tecnico</em></p>
+            <p><em>Anno Stellare 2157 - Episodio 1B</em></p>
+            <p style="margin-top: 20px; font-size: 0.9em;">
+                <strong>Prossimo Episodio:</strong> "Decifrare il Messaggio" - Sistemi Lineari
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheory() {
+            const theoryContent = document.getElementById('theoryContent');
+            theoryContent.classList.toggle('visible');
+            
+            // Scroll smooth alla teoria quando viene aperta
+            if (theoryContent.classList.contains('visible')) {
+                setTimeout(() => {
+                    theoryContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
